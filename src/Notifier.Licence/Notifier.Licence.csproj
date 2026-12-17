@@ -23,6 +23,9 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.WinUI.Notifications" Version="7.1.2" />
+    <EmbeddedResource Include="Assets\app.ico" LogicalName="Notifier.Licence.Assets.app.ico" />
+    <InternalsVisibleTo Include="Notifier.Licence.Tests" />
+    <InternalsVisibleTo Include="IconGenerator" />
   </ItemGroup>
 
 </Project>

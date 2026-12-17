@@ -62,8 +62,8 @@ internal sealed class TrayApplicationContext : ApplicationContext
     private int? _lastCount;
     private string _lastTargetUrl = string.Empty;
     private int _consecutiveFailures;
-    private int? _shownIconCount;
-    private TrayIconMode _shownIconMode;
+    private TrayIconState _shownIconState;
+    private string? _shownIconBadge;
     private bool _iconInitialized;
     private bool _lastPollFailed;
     private DateTimeOffset? _muteUntil;
@@ -112,7 +112,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
             AppLog.Write("Upozorenje: " + warning);
 
         _icon = new NotifyIcon { Visible = true, Text = AppTitle };
-        UpdateIcon(null, TrayIconMode.Normal);
+        UpdateIcon(null, TrayIconState.Initial);
 
         _countItem = new ToolStripMenuItem("Broj licenci: -") { Enabled = false };
         _statusItem = new ToolStripMenuItem("Provera nije izvršena") { Enabled = false };
@@ -1220,29 +1220,28 @@ internal sealed class TrayApplicationContext : ApplicationContext
 
     private void UpdateIconCurrent()
     {
-        if (_paused)
-            UpdateIcon(_lastCount, TrayIconMode.Paused);
-        else if (_lastPollFailed)
-            UpdateIcon(_lastCount, TrayIconMode.Error);
-        else
-            UpdateIcon(_lastCount, TrayIconMode.Normal);
+        var state = TrayIconArtwork.ResolveState(_lastCount, _paused, _lastPollFailed);
+        UpdateIcon(_lastCount, state);
     }
 
     /// <summary>
-    /// Ikonica se crta samo kada se promeni broj ili stanje.
+    /// Ikonica se crta samo kada se promeni ono što je zaista nacrtano:
+    /// eksplicitno stanje i tekst badge-a. Zato npr. 100 → 101 ne crta ponovo
+    /// ikonicu jer su oba prikaza "99+".
     /// </summary>
-    private void UpdateIcon(int? count, TrayIconMode mode)
+    private void UpdateIcon(int? count, TrayIconState state)
     {
-        if (_iconInitialized && _shownIconCount == count && _shownIconMode == mode)
+        var badge = TrayIconArtwork.GetBadgeText(state, count);
+        if (_iconInitialized && _shownIconState == state && _shownIconBadge == badge)
             return;
 
-        var icon = TrayIconFactory.Create(count, mode);
+        var icon = TrayIconFactory.Create(count, state);
         var old = _currentIcon;
         _currentIcon = icon;
         _icon.Icon = icon;
         old?.Dispose();
-        _shownIconCount = count;
-        _shownIconMode = mode;
+        _shownIconState = state;
+        _shownIconBadge = badge;
         _iconInitialized = true;
     }
 
