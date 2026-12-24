@@ -326,8 +326,7 @@ Rezultat je jedan fajl: `publish\win-x64\LicenceNotifier.exe` (`publish/` je u `
 
 ## 10. Ograničenja i napomene
 
-- MiniBiz i ZK Notifier nisu deo ovog repoa; kolege ih rade u svojim delovima; API ugovor za njih je isti, sa svojim endpointima (`/api/notifications/minibiz`, `/api/notifications/zk`). Pregled svih projekata je u [root README](../../README.md).
-- Mock trenutno implementira samo `/api/notifications/licence`.
+- MiniBiz i ZK Notifier su odvojene aplikacije u istom repou; API ugovor za njih je isti, sa svojim endpointima (`/api/notifications/minibiz`, `/api/notifications/zk`). Pregled svih projekata je u [root README](../../README.md).
 - Test projekat `tests/Notifier.Licence.Tests` pokriva Licence logiku i Licence mock; UI dijalog i same Windows toast notifikacije se proveravaju ručno (sekcija 9).
 - `http` je dozvoljen pored `https` (zbog lokalnog mock-a), ali za ne-lokalni host se prikazuje upozorenje.
 - Jutarnji pregled, pauza i utišavanje se pamte u `state.json` (preživljavaju restart); istorija notifikacija se čuva u `history.json`.

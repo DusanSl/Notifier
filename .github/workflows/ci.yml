@@ -22,7 +22,4 @@ jobs:
         run: dotnet build Notifier.sln -c Release --no-restore
 
       - name: Test
-        run: dotnet test tests/Notifier.Licence.Tests/Notifier.Licence.Tests.csproj -c Release --no-build
-
-      - name: Test ZK
-        run: dotnet test tests/Notifier.Zk.Tests/Notifier.Zk.Tests.csproj -c Release --no-build
+        run: dotnet test Notifier.sln -c Release --no-build
