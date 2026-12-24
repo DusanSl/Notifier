@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Notifier.MiniBiz\Notifier.MiniBiz.csproj" />
     <ProjectReference Include="..\..\src\Notifier.MockApi\Notifier.MockApi.csproj" />
   </ItemGroup>
 
