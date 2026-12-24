@@ -2,7 +2,7 @@
 
 [← Notifier — pregled svih projekata](../../README.md) · [Licence Notifier](../Notifier.Licence/README.md)
 
-ASP.NET Core minimal API koji glumi server za vreme razvoja **Licence Notifier** aplikacije. Vraća istu JSON strukturu kao pravi servis i ima dodatne `/dev` rute za simulaciju promena i ispada. Mock i `/dev` rute nisu deo API ugovora.
+ASP.NET Core minimal API koji glumi server za vreme razvoja **Licence**, **ZK** i **MiniBiz** Notifier aplikacija. Vraća istu JSON strukturu kao pravi servis i ima dodatne `/dev` rute za simulaciju promena i ispada. Mock i `/dev` rute nisu deo API ugovora.
 
 ---
 
@@ -51,7 +51,7 @@ Invoke-RestMethod -Method Post http://localhost:5170/dev/licence/set `
 Invoke-RestMethod -Method Post "http://localhost:5170/dev/licence/availability?available=false"
 Invoke-RestMethod -Method Post "http://localhost:5170/dev/licence/availability?available=true"
 
-# reset na početno stanje
+# reset Licence dela na početno stanje (ZK i MiniBiz imaju svoje reset rute)
 Invoke-RestMethod -Method Post http://localhost:5170/dev/reset
 
 # dodaj jednu novu licencu (sledeći ID, npr. [301] -> [301, 302])
@@ -77,3 +77,7 @@ Preostale napomene i detalje o integraciji sa aplikacijom pogledaj u [Licence No
 ## ZK rute
 
 Isti mock glumi i ZK servis: `GET /api/notifications/zk`, demo stranica `/zk` i dev rute pod `/dev/zk/`. Spisak dev ruta je u [ZK README](../Notifier.Zk/README.md#mock-rute-za-probu).
+
+## MiniBiz rute
+
+Isti mock glumi i MiniBiz servis: `GET /api/notifications/minibiz`, demo stranica `/minibiz` sa dugmadima za simulaciju i dev rute pod `/dev/minibiz/`. Spisak dev ruta je u [MiniBiz README](../Notifier.MiniBiz/README.md#mock-rute-za-probu).
