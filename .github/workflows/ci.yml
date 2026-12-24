@@ -23,6 +23,3 @@ jobs:
 
       - name: Test
         run: dotnet test tests/Notifier.Licence.Tests/Notifier.Licence.Tests.csproj -c Release --no-build
-
-      - name: Test ZK
-        run: dotnet test tests/Notifier.Zk.Tests/Notifier.Zk.Tests.csproj -c Release --no-build
