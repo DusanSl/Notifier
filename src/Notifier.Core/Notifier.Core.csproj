@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Bez WPF-a i WinForms-a: Core sadrži samo ono što je isto za sve Notifier aplikacije. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Notifier.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>
