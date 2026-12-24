@@ -7,11 +7,15 @@ var app = builder.Build();
 
 app.MapGet("/", () => Results.Ok(new
 {
-    name = "Licence Mock API",
+    name = "Notifier Mock API",
     endpoints = new[]
     {
         "GET /api/notifications/licence",
-        "GET /licence                        (lokalna demo HTML stranica za targetUrl)"
+        "GET /licence                        (lokalna demo HTML stranica za targetUrl)",
+        "GET /api/notifications/zk",
+        "GET /zk                             (demo stranica)",
+        "GET /api/notifications/minibiz",
+        "GET /minibiz                        (demo stranica sa dugmadima za simulaciju)"
     },
     dev = new[]
     {
@@ -20,7 +24,14 @@ app.MapGet("/", () => Results.Ok(new
         "POST /dev/licence/replace?remove=301&add=302",
         "POST /dev/licence/add                              (dodaje jednu novu licencu, max+1)",
         "POST /dev/licence/availability?available=false",
-        "POST /dev/reset"
+        "POST /dev/reset                                    (samo licence)",
+        "GET  /dev/zk/state",
+        "POST /dev/zk/add, /dev/zk/remove?id=101, /dev/zk/next-day",
+        "POST /dev/zk/availability?available=false, /dev/zk/reset",
+        "GET  /dev/minibiz/state",
+        "POST /dev/minibiz/add, /dev/minibiz/resolve?id=201",
+        "POST /dev/minibiz/replace?remove=201&add=204",
+        "POST /dev/minibiz/availability?available=false, /dev/minibiz/reset"
     }
 }));
 
@@ -118,6 +129,7 @@ app.MapPost("/dev/reset", (LicenceState state) =>
 });
 
 app.MapZkEndpoints();
+app.MapMiniBizEndpoints();
 
 app.Run();
 
