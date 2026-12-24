@@ -2,7 +2,7 @@
 
 Notifier je porodica Windows tray aplikacija koje prate dnevna obaveštenja — licence, MiniBiz stavke, ZK stavke — i obaveštavaju kada nešto **danas ističe važnost**. Svaka aplikacija je samostalan projekat sa svojim API endpointom, a sve dele isti koncept, API ugovor i način rada.
 
-> Deo timskog zadatka (YuTeam). Ovaj repo trenutno sadrži **Licence Notifier** i njegov mock API; **MiniBiz Notifier** i **ZK Notifier** rade kolege u svojim delovima.
+> Deo timskog zadatka (YuTeam). Repo sadrži **Licence Notifier**, **ZK Notifier** i zajednički mock API; **MiniBiz Notifier** radi kolega u svom delu.
 
 ---
 
@@ -11,9 +11,9 @@ Notifier je porodica Windows tray aplikacija koje prate dnevna obaveštenja — 
 | Projekat | Šta radi | Dokumentacija |
 |---|---|---|
 | **Licence Notifier** (`Notifier.Licence`) | Windows tray aplikacija za licence kojima danas ističe važnost | [Licence README](src/Notifier.Licence/README.md) |
-| **Notifier.MockApi** (`Notifier.MockApi`) | ASP.NET Core minimal API za lokalni razvoj Licence aplikacije i simulaciju `/dev` ruta | [MockApi README](src/Notifier.MockApi/README.md) |
+| **Notifier.MockApi** (`Notifier.MockApi`) | ASP.NET Core minimal API za lokalni razvoj Licence i ZK aplikacije i simulaciju `/dev` ruta | [MockApi README](src/Notifier.MockApi/README.md) |
 | **MiniBiz Notifier** | Notifier za `/api/notifications/minibiz` | Još nije u ovom repou — kolege rade u svojim delovima |
-| **ZK Notifier** | Notifier za `/api/notifications/zk` | Još nije u ovom repou — kolege rade u svojim delovima |
+| **ZK Notifier** (`Notifier.Zk`) | Windows tray aplikacija za zadatke kojima danas ističe rok | [ZK README](src/Notifier.Zk/README.md) |
 
 Svaki projekat koji dođe u repo treba da ima svoj README u `src/Notifier.<Domen>/README.md` i link u tabeli iznad. Detalji za Licence (funkcionalnosti, podešavanja, mock rute, release i ručno testiranje) su u [Licence README](src/Notifier.Licence/README.md).
 
@@ -69,15 +69,18 @@ Notifier.sln
 ├─ README.md                             # ovaj fajl — pregled svih Notifier projekata
 ├─ src/
 │  ├─ Notifier.Licence/                  # Licence Notifier → src/Notifier.Licence/README.md
-│  └─ Notifier.MockApi/                  # mock server za Licence → src/Notifier.MockApi/README.md
-├─ tests/Notifier.Licence.Tests/         # xUnit testovi (Licence logika + Licence mock)
+│  ├─ Notifier.Zk/                       # ZK Notifier → src/Notifier.Zk/README.md
+│  └─ Notifier.MockApi/                  # mock server za Licence i ZK → src/Notifier.MockApi/README.md
+├─ tests/
+│  ├─ Notifier.Licence.Tests/            # xUnit testovi (Licence logika + Licence mock)
+│  └─ Notifier.Zk.Tests/                 # xUnit testovi (ZK logika + ZK mock)
 └─ .github/
    └─ workflows/
       ├─ ci.yml                         # build + test na push/PR
       └─ release.yml                    # na tag v*: publish LicenceNotifier.exe i GitHub Release
 ```
 
-Kada se MiniBiz ili ZK projekat dodaju u repo, dobijaju svoj folder u `src/` i svoj README, a ovaj spisak i tabela projekata se ažuriraju.
+Kada se MiniBiz projekat doda u repo, dobija svoj folder u `src/` i svoj README, a ovaj spisak i tabela projekata se ažuriraju.
 
 ---
 
@@ -86,17 +89,18 @@ Kada se MiniBiz ili ZK projekat dodaju u repo, dobijaju svoj folder u `src/` i s
 Preduslov: Windows + .NET 10 SDK (LTS).
 
 ```powershell
-# build cele solution
+# build i svi testovi
 dotnet build Notifier.sln
+dotnet test Notifier.sln
 
-# svi testovi
-dotnet test tests\Notifier.Licence.Tests\Notifier.Licence.Tests.csproj
-
-# 1) mock server (mora da radi za lokalni razvoj)
+# 1) mock server
 dotnet run --project src/Notifier.MockApi
 
 # 2) Licence aplikacija (novi terminal)
 dotnet run --project src/Notifier.Licence
+
+# 3) ZK aplikacija (novi terminal)
+dotnet run --project src/Notifier.Zk
 ```
 
 Detaljna uputstva za Licence (podešavanja, mock rute, release, ručno testiranje) su u [Licence README](src/Notifier.Licence/README.md), a spisak svih mock ruta u [MockApi README](src/Notifier.MockApi/README.md).
@@ -107,6 +111,11 @@ Detaljna uputstva za Licence (podešavanja, mock rute, release, ručno testiranj
 
 - `main`: stabilna grana.
 - `dusan-dev`: razvojna grana sa commitovima; izmene ulaze u `main` kroz Pull Request.
+- `aleksandar-dev`: razvojna grana za ZK Notifier.
 - `.github/workflows/ci.yml`: na push/PR radi `dotnet build` + `dotnet test`.
 - `.github/workflows/release.yml`: na push tag-a `v*` (npr. `v1.0.0`) pokrene testove, publikuje self-contained single-file `LicenceNotifier.exe` i napravi GitHub Release sa tim fajlom.
 - Ručni release nije potreban: dovoljno je `git tag v1.0.0` i `git push origin v1.0.0`.
+
+## ZK rute
+
+Isti mock glumi i ZK servis: `GET /api/notifications/zk`, demo stranica `/zk` i dev rute pod `/dev/zk/`. Spisak dev ruta je u [ZK README](../Notifier.Zk/README.md#mock-rute-za-probu).

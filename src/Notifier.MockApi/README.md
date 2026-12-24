@@ -73,3 +73,7 @@ dotnet test tests\Notifier.Licence.Tests\Notifier.Licence.Tests.csproj
 ```
 
 Preostale napomene i detalje o integraciji sa aplikacijom pogledaj u [Licence Notifier README](../Notifier.Licence/README.md).
+
+## ZK rute
+
+Isti mock glumi i ZK servis: `GET /api/notifications/zk`, demo stranica `/zk` i dev rute pod `/dev/zk/`. Spisak dev ruta je u [ZK README](../Notifier.Zk/README.md#mock-rute-za-probu).
