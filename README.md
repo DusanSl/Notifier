@@ -110,6 +110,8 @@ dotnet run --project src/Notifier.Zk
 dotnet run --project src/Notifier.MiniBiz
 ```
 
+Za brzo pokretanje svega odjednom (mock server + sve tri tray aplikacije) dovoljno je dvoklikom pokrenuti `start-demo.bat` iz korena repoa; `stop-demo.bat` zaustavlja sve. Demo stranice su na `http://localhost:5170/licence`, `/zk` i `/minibiz`.
+
 Detaljna uputstva za Licence (podešavanja, mock rute, release, ručno testiranje) su u [Licence README](src/Notifier.Licence/README.md), a spisak svih mock ruta u [MockApi README](src/Notifier.MockApi/README.md).
 
 ---
